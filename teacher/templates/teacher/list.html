@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Teachers</title></head>
+<body>
+  <h1>Teachers</h1>
+  <a href="{% url 'teacher_create' %}">+ Add Teacher</a>
+  <ul>
+    {% for t in teachers %}
+      <li>
+        {{ t.full_name }} – {{ t.email }} – {{ t.department }}
+        [<a href="{% url 'teacher_edit' t.pk %}">Edit</a>]
+        [<a href="{% url 'teacher_delete' t.pk %}">Delete</a>]
+      </li>
+    {% empty %}
+      <li>No teachers yet.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
